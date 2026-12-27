@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1b6fd6">
+  <meta name="description" content="Subway Dash: a fast 3D endless runner. Dodge buses, jump cars, roll under gates, grab coins and buy new runners.">
+  <title>Subway Dash — 3D Endless Runner</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffb02e'/%3E%3Crect x='17' y='13' width='30' height='28' rx='6' fill='%23162342'/%3E%3Crect x='22' y='18' width='20' height='10' rx='2' fill='%23fff7e6'/%3E%3Ccircle cx='24' cy='46' r='5' fill='%23162342'/%3E%3Ccircle cx='40' cy='46' r='5' fill='%23162342'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="state-menu">
+  <main id="app">
+    <canvas id="game" tabindex="-1" aria-label="Subway Dash 3D game view"></canvas>
+    <div id="flash" aria-hidden="true"></div>
+
+    <header id="hud" class="hud">
+      <div class="hud-bar">
+        <div class="brand" aria-label="Subway Dash">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="19" rx="4" fill="#162342"/><rect x="10" y="8" width="12" height="6" rx="1.5" fill="#fff7e6"/><circle cx="11.5" cy="25" r="2.6" fill="#162342"/><circle cx="20.5" cy="25" r="2.6" fill="#162342"/></svg>
+          </span>
+          <span class="brand-text">SUBWAY <b>DASH</b></span>
+        </div>
+
+        <div class="stats" aria-label="Game stats">
+          <div class="stat stat-score"><span>SCORE</span><strong id="score">0</strong></div>
+          <div class="stat stat-coins"><span><i class="coin-dot"></i>COINS</span><strong id="coins">0</strong></div>
+          <div class="stat stat-best"><span>BEST</span><strong id="best">0</strong></div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="soundBtn" class="icon-btn" type="button" aria-label="Mute sound" title="Sound">
+            <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="powerHud" class="power-hud" aria-live="polite"></div>
+
+      <div class="hint" aria-hidden="true">
+        <span class="key-hint"><kbd>←</kbd><kbd>→</kbd> Switch lane</span>
+        <span class="key-hint"><kbd>↑</kbd> Jump</span>
+        <span class="key-hint"><kbd>↓</kbd> Roll</span>
+        <span class="hint-touch"><kbd>↔</kbd> Swipe: left, right, up, down</span>
+      </div>
+    </header>
+
+    <div id="menu" class="overlay">
+      <section class="card card-menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+        <span class="eyebrow">3D ENDLESS RUNNER</span>
+        <h1 id="menuTitle">SUBWAY <em>DASH</em></h1>
+        <p class="lead">Dodge the buses. Jump the cars. Grab the coins. Go the distance.</p>
+        <button id="playBtn" class="btn btn-primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+          <span>Play now</span>
+        </button>
+        <div class="menu-row">
+          <button id="shopBtn" class="btn btn-ghost btn-shop" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c0-4.2 3.6-7 8-7s8 2.8 8 7z" fill="currentColor"/></svg>
+            <span>Characters</span>
+          </button>
+          <div class="wallet" title="Your coins"><i class="coin-dot"></i><strong id="menuWallet">0</strong></div>
+        </div>
+        <div class="controls" aria-label="Controls">
+          <div class="control"><div class="keys"><kbd>←</kbd><kbd>→</kbd></div><span>Switch lanes</span></div>
+          <div class="control"><div class="keys"><kbd>↑</kbd></div><span>Jump cars &amp; barriers</span></div>
+          <div class="control"><div class="keys"><kbd>↓</kbd></div><span>Roll under gates</span></div>
+          <div class="control"><div class="keys"><kbd>↔</kbd></div><span>Swipe on touch</span></div>
+        </div>
+        <p class="fine">A bus blocks its lane: change lanes. A car, a barrier or a red sign? Jump. Blue sign with a down arrow? Roll. Super Jump leaps over anything, even a bus. Grab power blocks for Super Jump, Coin Magnet and Shield. Press <kbd>P</kbd> to pause.</p>
+      </section>
+    </div>
+
+    <div id="pauseOverlay" class="overlay" hidden>
+      <section class="card card-small" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <span class="eyebrow">TAKE A BREATH</span>
+        <h2 id="pauseTitle">Paused</h2>
+        <p class="lead">The buses will wait.</p>
+        <div class="btn-row">
+          <button id="resumeBtn" class="btn btn-primary" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+            <span>Resume</span>
+          </button>
+          <button id="pauseRestartBtn" class="btn btn-ghost" type="button">Restart run</button>
+        </div>
+        <p class="fine">Press <kbd>P</kbd> or <kbd>Esc</kbd> to resume.</p>
+      </section>
+    </div>
+
+    <div id="overOverlay" class="overlay" hidden>
+      <section class="card card-small" role="dialog" aria-modal="true" aria-labelledby="overTitle">
+        <span class="eyebrow eyebrow-red">RUN OVER</span>
+        <h2 id="overTitle">Crash!</h2>
+        <p id="newBest" class="new-best" hidden>New best score!</p>
+        <div class="result-grid">
+          <div><span>SCORE</span><strong id="finalScore">0</strong></div>
+          <div><span>COINS</span><strong id="finalCoins" class="gold-text">0</strong></div>
+          <div><span>BEST</span><strong id="finalBest">0</strong></div>
+        </div>
+        <div class="btn-row">
+          <button id="restartBtn" class="btn btn-primary" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+            <span>Run again</span>
+          </button>
+          <button id="overShopBtn" class="btn btn-ghost btn-shop" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c0-4.2 3.6-7 8-7s8 2.8 8 7z" fill="currentColor"/></svg>
+            <span>Characters</span>
+          </button>
+        </div>
+        <p class="fine">Press <kbd>Enter</kbd> to run again.</p>
+      </section>
+    </div>
+
+    <div id="shopOverlay" class="overlay" hidden>
+      <section class="card card-shop" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+        <span class="eyebrow">CHARACTER SHOP</span>
+        <h2 id="shopTitle">Pick your runner</h2>
+        <p class="shop-wallet"><i class="coin-dot"></i> Your coins: <strong id="shopWallet">0</strong></p>
+        <div id="characterGrid" class="character-grid"></div>
+        <button id="shopCloseBtn" class="btn btn-ghost" type="button">Back</button>
+      </section>
+    </div>
+
+    <div id="noglOverlay" class="overlay" hidden>
+      <section class="card card-small" role="alertdialog" aria-modal="true" aria-labelledby="noglTitle">
+        <span class="eyebrow eyebrow-red">CANNOT START</span>
+        <h2 id="noglTitle">WebGL 2 is not available</h2>
+        <p class="lead">This game needs a modern browser with hardware acceleration turned on. Try a current version of Chrome, Edge, Firefox or Safari.</p>
+      </section>
+    </div>
+  </main>
+
+  <noscript>This game needs JavaScript.</noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

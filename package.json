@@ -1,0 +1,10 @@
+{
+  "name": "subway-dash",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small 3D endless runner built with WebGL 2. No dependencies.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
